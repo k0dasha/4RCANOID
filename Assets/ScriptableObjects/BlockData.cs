@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "BlockData", menuName = "GameData/Create/BlockData")]
 public class BlockData : ScriptableObject
 {
     public GameObject prefab;

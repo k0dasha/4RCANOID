@@ -9,7 +9,20 @@ public class BlocksGenerator : MonoBehaviour
     {
         for (int i = 0; i < _blocks.Count; i++)
         {
-            GameObject game = Instantiate(_blocks[i].prefab, new Vector3(0+i,0,0), Quaternion.identity);
+            int row = i / 6;
+            int column = i % 6;
+
+            int blocksInRow = Mathf.Min(6, _blocks.Count - row * 6);
+
+            float x = column - (blocksInRow - 1) / 2f;
+            float y = row * 5.2f;
+
+            GameObject game = Instantiate(
+                _blocks[i].prefab,
+                new Vector3(x, y, 0),
+                Quaternion.identity
+            );
+
             if(game.TryGetComponent(out Block block))
             {
                 block.SetData(_blocks[i]);
