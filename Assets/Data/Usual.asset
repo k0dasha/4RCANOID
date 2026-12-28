@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a50041a7b061149a857027725cadfc, type: 3}
+  m_Name: Usual
+  m_EditorClassIdentifier: Assembly-CSharp::BlockData
+  prefab: {fileID: 7759492904698761804, guid: d506fd98422407c4692f5614fb0dafd3, type: 3}
+  sprites:
+  - {fileID: -1223532782, guid: c21dbee73510d5a4faf5e77611a0add4, type: 3}
+  - {fileID: -1609135397, guid: c21dbee73510d5a4faf5e77611a0add4, type: 3}
+  Score: 50
