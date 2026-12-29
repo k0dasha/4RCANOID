@@ -11,6 +11,6 @@ public class BallCollisions : MonoBehaviour
         {
             block.ApplyDamage();
         }
-
+        _ball.MoveCollision(collision);
     }
 }

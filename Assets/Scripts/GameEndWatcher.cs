@@ -6,6 +6,8 @@ public class GameEndWatcher : MonoBehaviour
     private bool _gameEnded;
     private bool _win;
 
+    [SerializeField] private LevelManager levelManager;
+
     private void Update()
     {
         if (_gameEnded)
@@ -64,12 +66,31 @@ public class GameEndWatcher : MonoBehaviour
             title
         );
 
+        if (!_win) {
         if (GUI.Button(
             new Rect(x + 60f, y + 90f, width - 120f, 40f),
             "Начать заново"))
         {
+            if (levelManager.LoadLevel())
+            {
+                Time.timeScale = 1f;
+                _gameEnded = false;
+            }
+        }
+        }
+
+        if (_win)
+        {
+            if (GUI.Button(
+            new Rect(x + 60f, y + 90f, width - 120f, 40f),
+            "Дальше"))
+        {
+            if (levelManager.NextLevel())
+        {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            _gameEnded = false;
+        }
+        }
         }
     }
 }

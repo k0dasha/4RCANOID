@@ -7,7 +7,7 @@ public class BallMove : MonoBehaviour
     private Transform _transform;
     private const float _force = 500f;
     private const float offsetX = 200f;
-    private float _lastPositionX;
+    //private float _lastPositionX;
 
     private void Start()
     {
@@ -37,7 +37,6 @@ public class BallMove : MonoBehaviour
     }
     private void BallActivate()
     {
-        _lastPositionX = transform.position.x;
         _isActive = true;
         _transform.SetParent(null);
         _rigitbody2D.bodyType = RigidbodyType2D.Dynamic;
@@ -45,16 +44,12 @@ public class BallMove : MonoBehaviour
     }
     public void MoveCollision(Collision2D collision)
     {
-        float ballPositionX = transform.position.x;
         if (collision.gameObject.TryGetComponent(out PlayerMove player))
         {
-            if(ballPositionX < _lastPositionX + 0.1 && ballPositionX > _lastPositionX - 0.1)
-            {
-                float collisionPointX = collision.contacts[0].point.x;
-                _rigitbody2D.linearVelocity = Vector2.zero;
+            float offset = transform.position.x - player.transform.position.x;
 
-            }
+            Vector2 direction = new Vector2(offset * 2f, 1f).normalized;
+            _rigitbody2D.linearVelocity = direction * _rigitbody2D.linearVelocity.magnitude;
         }
-        _lastPositionX = ballPositionX;
     }
 }
