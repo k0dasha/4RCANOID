@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   blocks:
   - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}
+  - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}
+  - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}
+  - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}
+  - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}

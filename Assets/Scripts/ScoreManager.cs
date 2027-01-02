@@ -11,7 +11,7 @@ public class ScoreManager : MonoBehaviour
 
     private void OnGUI()
     {
-        GUI.Label(new Rect(20, 20, 200, 40), "Счёт: " + _score);
+        GUI.Label(new Rect(30, 40, 200, 40), "Счёт: " + _score);
     }
     public int GetScore()
 {

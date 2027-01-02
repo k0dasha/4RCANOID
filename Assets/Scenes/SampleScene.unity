@@ -1310,7 +1310,10 @@ MonoBehaviour:
   _levels:
   - {fileID: 11400000, guid: 8db926931474b8041a8337a11cb47b2b, type: 2}
   - {fileID: 11400000, guid: b52ab6c48d591bf488f73b32742c590f, type: 2}
+  - {fileID: 11400000, guid: f0ad5937455cb424f89979506604a979, type: 2}
   _blocksGenerator: {fileID: 35739713}
+  _scoreManager: {fileID: 2018989840}
+  _ballCreator: {fileID: 403318948}
 --- !u!1 &2018989838
 GameObject:
   m_ObjectHideFlags: 0

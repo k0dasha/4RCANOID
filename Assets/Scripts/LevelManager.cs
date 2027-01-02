@@ -17,7 +17,7 @@ public class LevelManager : MonoBehaviour
     }
     private void OnGUI()
     {
-        GUI.Label(new Rect(20, 40, 200, 40), "Уровень: " + (_currentLevel + 1));
+        GUI.Label(new Rect(30, 60, 200, 40), "Уровень: " + (_currentLevel + 1));
     }
 
     public void NextLevel()
