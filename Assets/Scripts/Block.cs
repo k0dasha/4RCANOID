@@ -38,9 +38,5 @@ public class Block : MonoBehaviour
     private void OnDisable()
     {
         _count--;
-        if (_count < 1)
-        {
-            Debug.Log("Блок уничтожен");
-        }
     }
 }
