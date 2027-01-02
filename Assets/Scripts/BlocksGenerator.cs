@@ -3,10 +3,15 @@ using System.Collections.Generic;
 
 public class BlocksGenerator : MonoBehaviour
 {
-    //[SerializeField] private List<BlockData> _blocks;
-    
     public void GenerateLevel(LevelData _levelData)
     {
+        Block[] oldBlocks = FindObjectsByType<Block>();
+
+        foreach (Block block in oldBlocks)
+        {
+            Destroy(block.gameObject);
+        }
+
         for (int i = 0; i < _levelData.blocks.Count; i++)
         {
             int row = i / 6;

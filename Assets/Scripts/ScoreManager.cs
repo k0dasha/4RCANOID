@@ -13,4 +13,13 @@ public class ScoreManager : MonoBehaviour
     {
         GUI.Label(new Rect(20, 20, 200, 40), "Счёт: " + _score);
     }
+    public int GetScore()
+{
+    return _score;
+}
+
+    public void SetScore(int score)
+    {
+        _score = score;
+    }
 }

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8184dbf21b8e44e459d2dc69b2f09f6e, type: 3}
-  m_Name: LevelData
+  m_Name: level_3
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   blocks:
   - {fileID: 11400000, guid: 63e2c3d2df61e024eb847cd140fe883c, type: 2}

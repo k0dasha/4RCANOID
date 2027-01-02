@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class GameEndWatcher : MonoBehaviour
 {
     private bool _gameEnded;
+    private bool _allLevelsCompleted;
     private bool _win;
 
     [SerializeField] private LevelManager levelManager;
@@ -62,35 +63,49 @@ public class GameEndWatcher : MonoBehaviour
 
         GUI.Label(
             new Rect(x, y + 20f, width, 40f),
-            _win ? "ПОБЕДА!" : "ПРОИГРЫШ",
+            _allLevelsCompleted ? "КОНЕЦ!" : (_win ? "ПОБЕДА!" : "ПРОИГРЫШ"),
             title
         );
 
         if (!_win) {
-        if (GUI.Button(
-            new Rect(x + 60f, y + 90f, width - 120f, 40f),
-            "Начать заново"))
-        {
-            if (levelManager.LoadLevel())
+            if (GUI.Button(
+                new Rect(x + 60f, y + 90f, width - 120f, 40f),
+                "Начать заново"))
             {
                 Time.timeScale = 1f;
+
+                levelManager.RestartLevel();
+
                 _gameEnded = false;
             }
-        }
         }
 
         if (_win)
         {
-            if (GUI.Button(
-            new Rect(x + 60f, y + 90f, width - 120f, 40f),
-            "Дальше"))
-        {
-            if (levelManager.NextLevel())
-        {
-            Time.timeScale = 1f;
-            _gameEnded = false;
-        }
-        }
+            if (levelManager.IsLastLevel())
+            {
+                _allLevelsCompleted = true;
+                if (GUI.Button(
+                    new Rect(x + 60f, y + 90f, width - 120f, 40f),
+                    "Начать сессию заново"))
+                {
+                    Time.timeScale = 1f;
+                        SceneManager.LoadScene(
+                        SceneManager.GetActiveScene().buildIndex
+                    );
+                }
+            }
+            else
+            {
+                if (GUI.Button(
+                    new Rect(x + 60f, y + 90f, width - 120f, 40f),
+                    "Дальше"))
+                {
+                    Time.timeScale = 1f;
+                    levelManager.NextLevel();
+                    _gameEnded = false;
+                }
+            }
         }
     }
 }
